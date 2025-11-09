@@ -1,0 +1,513 @@
+#checkbox {
+  display: none;
+}
+
+.switch {
+  position: relative;
+  width: 33px;
+  height: 33px;
+  background-color: rgb(10, 10, 10);
+  border-radius: 50%;
+  z-index: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgb(94, 94, 94);
+  box-shadow: 0px 0px 3px rgb(2, 2, 2) inset;
+}
+.switch svg {
+  width: 0.8em;
+}
+.switch svg path {
+  fill:rgb(94, 94, 94);
+}
+#checkbox:checked + .switch {
+  box-shadow: 0px 0px 1px rgb(40, 252, 146) inset,
+    0px 0px 2px rgb(93, 228, 165) inset, 0px 0px 10px rgb(73, 199, 136) inset,
+    0px 0px 40px rgb(115, 253, 177), 0px 0px 100px rgb(128, 253, 212),
+    0px 0px 5px rgb(69, 197, 127);
+  border: 2px solid rgb(255, 255, 255);
+  background-color: rgb(82, 214, 135);
+}
+#checkbox:checked + .switch svg {
+  filter: drop-shadow(0px 0px 5px rgb(151, 243, 255));
+}
+#checkbox:checked + .switch svg path {
+  fill: rgb(255, 255, 255);
+}
+
+       .darkmode{
+       
+        background-color: black;
+       }
+
+       .whitemode{
+        background-color: white;
+       }
+       /* Definição das Variáveis de Cor (Modo Claro Padrão) */
+.dark-mode  {
+    --background-color: #f7f7f7; /* Fundo principal claro */
+    --text-color: #5f5f5f;       /* Texto principal escuro */
+    --header-bg: #ffffff;        /* Fundo do cabeçalho */
+    --card-bg: #ffffff;          /* Fundo de cards/seções */
+    --primary-color: #007bff;    /* Cor de destaque/links */
+    --secondary-color: #6c757d;  /* Cor secundária */
+    --border-color: #e0e0e0;     /* Cor de bordas/separadores */
+    --hero-color: white;
+}
+
+/* Modo Escuro - Aplicado ao body */
+:root{
+    --background-color: #1a1a1a;
+    --text-color: wheat ;
+    --header-bg: #222222;
+    --card-bg: #2a2a2a;
+    --primary-color: #00bcd4; /* Um azul/ciano que se destaca no escuro */
+    --secondary-color: #adb5bd;
+    --border-color: #333333;
+    --hero-color: black;
+}
+
+/* Aplicação das variáveis nos elementos do site */
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s; /* Transição suave */
+}
+
+/* Exemplo de aplicação em outros elementos */
+.header, .mobile-menu {
+    background-color: var(--header-bg);
+}
+ .gradient-text,
+.section-title {
+    color: var(--primary-color); /* Você pode manter o gradiente aqui ou usar a primary-color */
+}
+.hero-title, .btn-secondary{
+  color: var(--text-color);
+}
+
+.hero {
+    color: var(--hero-color); /* Você pode manter o gradiente aqui ou usar a primary-color */
+}
+
+.desktop-nav a, .mobile-nav a, .social-btn svg, .footer-nav a,
+.contact-item h4 {
+    color: var(--text-color);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--header-bg); /* Use a cor de fundo do cabeçalho, que será branco no claro e escuro no escuro */
+}
+
+.project-card, .about-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.dark-mode .project-card, .dark-mode .about-card {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5); /* Sombra mais escura no modo escuro */
+}
+
+/* ************ */
+/* CSS do Toggle - ajuste se necessário, mas o principal é ter a cor de fundo e o SVG usando `fill: var(--text-color)` ou uma cor fixa */
+/* ************ */
+
+.social-links .switch {
+    /* ... outros estilos ... */
+    background: var(--card-bg); /* Fundo do interruptor */
+    border: 1px solid var(--border-color);
+}
+
+.slider {
+    fill: var(--text-color); /* Cor do ícone Sol/Lua */
+}
+
+.dark-mode .slider {
+    fill: var(--primary-color); /* Cor de destaque no modo escuro */
+}
+
+
+
+/* Skills Grid */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Skill Card */
+.skill-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    cursor: pointer;
+    border-radius: 0.5rem;
+    transition: transform 0.3s ease;
+}
+
+.skill-card:hover {
+    transform: scale(1.05);
+}
+
+.skill-card:focus {
+    outline: 2px solid wheat;
+    outline-offset: 2px;
+}
+
+/* Folder Design */
+.folder {
+    position: relative;
+    width: 100%;
+    max-width: 200px;
+    aspect-ratio: 4 / 3;
+}
+
+.folder-tab {
+    position: absolute;
+    top: 0;
+    left: 1.5rem;
+    width: 4rem;
+    height: 1.5rem;
+    background-color: hsl(145, 64%, 44%);
+    border-radius: 0.5rem 0.5rem 0 0;
+}
+
+.folder-body {
+    position: absolute;
+    top: 1.5rem;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: hsl(145, 100%, 50%);
+    border-radius: 0.5rem;
+    border-top-left-radius: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    transition: box-shadow 0.3s ease;
+}
+
+.skill-card:hover .folder-body {
+    box-shadow: 0 10px 25px -5px rgba(57, 255, 7, 0.568);
+}
+
+.icon-container {
+    background-color: #000000;
+    border-radius: 50%;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon {
+    width: 3rem;
+    height: 3rem;
+    color: wheat;
+}
+
+.skill-name {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #999999;
+    transition: color 0.3s ease;
+}
+
+.skill-card:hover .skill-name {
+    color: #ffffff;
+}
+
+/* Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 1000;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal {
+    background-color: #141414;
+    border: 1px solid #333333;
+    border-radius: 0.75rem;
+    padding: 2rem;
+    max-width: 28rem;
+    width: 100%;
+    position: relative;
+    transform: scale(0.95);
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay.active .modal {
+    transform: scale(1);
+}
+
+.modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    color: #999999;
+    font-size: 2rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.3s ease;
+}
+
+.modal-close:hover {
+    color: #ffffff;
+}
+
+.modal-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #ffffff;
+    margin-bottom: 1rem;
+    padding-right: 2rem;
+}
+
+.modal-description {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .title {
+        font-size: 2.5rem;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .title {
+        font-size: 2rem;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+}
+
+
+
+
+
+   /* From Uiverse.io by musashi-13 */ 
+@keyframes autoRun3d {
+  from {
+    transform: perspective(200px) rotateY(-360deg);
+  }
+  to {
+    transform: perspective(200px) rotateY(0deg);
+  }
+}
+
+@keyframes animateBrightness {
+  10% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(0.1);
+  }
+  90% {
+    filter: brightness(1);
+  }
+}
+
+.card-3d {
+  position: relative;
+  width: 1100px;
+  height: 350px;
+  transform-style: preserve-3d;
+  transform: perspective(800px);
+  animation: autoRun3d 8s linear infinite;
+  display: inline-block;
+  
+}
+
+.card-3d div {
+  position: absolute;
+  width: 80px;
+  height: 112px;
+  display: inline-block;
+  border: solid 1px rgb(143, 255, 143);
+  border-radius: 0rem;
+  top: 50%;
+  left: 50%;
+  transform-origin: center center;
+  animation: animateBrightness 20s linear infinite;
+  transition-duration: 100ms;
+ 
+ /* ... */
+  width: 80px; /* Largura muito pequena para exibir uma imagem */
+  height: 112px; /* Altura muito pequena */
+  /* ... */
+}
+
+.vc {
+  text-align: center;
+  font-size: 7px;
+  color: wheat;
+    /* Ativa o Flexbox para alinhamento */
+    display: flex;
+    
+    /* Centraliza o conteúdo horizontalmente */
+    justify-content: center;
+    
+    /* Centraliza o conteúdo verticalmente */
+    align-items: center;
+    
+    /* Permite que os itens sejam empilhados (imagem e texto) */
+    flex-direction: column; 
+    
+    /* Faz o texto ficar no centro, mesmo se for de múltiplas linhas */
+    text-align: center;
+    
+    color: wheat;
+    /* Adicione um padding interno se o texto estiver muito colado nas bordas */
+    padding: 5px; 
+    
+    /* Define o posicionamento do texto sobre a imagem */
+    position: relative; /* Já deve ter por causa de .card-3d div, mas é bom garantir */
+}
+
+/* 2. Garanta que a imagem fique no fundo e ocupe 100% */
+.vc img {
+    /* Define a imagem como elemento de fundo */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -99; /* Coloca a imagem no fundo */
+}
+
+/* 3. Ajuste o texto para ficar por cima */
+.vc {
+    /* O texto e <br> são filhos diretos do .vc. */
+    /* Você precisa de um wrapper para o texto para usar Flexbox efetivamente,
+       ou definir o alinhamento de cada pedaço de texto. */
+    
+    /* Vamos envolver o texto em um <span> ou <p> no HTML para controle total. */
+    /* Por enquanto, o Flexbox + text-align deve funcionar para centralizar o texto. */
+    
+    /* IMPORTANTE: Garanta que o texto esteja sobre a imagem */
+    z-index: 2; /* Coloca o conteúdo de .vc (incluindo texto) acima da imagem */
+    
+    /* Como o Flexbox está definido para "column", os elementos internos
+       (img e texto) serão empilhados. Vamos ajustar o HTML. */
+}
+
+
+.card-3d:hover {
+  animation-play-state: paused !important;
+}
+
+.card-3d:hover div {
+  animation-play-state: paused !important;
+}
+
+.card-3d div:nth-child(1) {
+  transform: translate(-50%, -50%) rotateY(0deg) translateZ(150px);
+  animation-delay: -0s;
+}
+
+.card-3d div:nth-child(2) {
+  transform: translate(-50%, -50%) rotateY(36deg) translateZ(150px);
+  animation-delay: -2s;
+}
+
+.card-3d div:nth-child(3) {
+  transform: translate(-50%, -50%) rotateY(72deg) translateZ(150px);
+  animation-delay: -4s;
+}
+
+.card-3d div:nth-child(4) {
+  transform: translate(-50%, -50%) rotateY(108deg) translateZ(150px);
+  animation-delay: -6s;
+}
+/* Seleciona o elemento <img> dentro do primeiro filho de .card-3d */
+.card-3d div:nth-child(1) img {
+    /* 1. Preenche a largura e altura da DIV pai */
+    width: 100%;
+    height: 100%;
+    
+    /* 2. Garante que a imagem cubra todo o espaço, cortando se necessário */
+    object-fit: cover; 
+    
+    /* 3. Remove qualquer espaço que o navegador possa adicionar */
+    display: block; 
+}
+.card-3d div:nth-child(2) img {
+    /* 1. Preenche a largura e altura da DIV pai */
+    width: 100%;
+    height: 100%;
+    
+    /* 2. Garante que a imagem cubra todo o espaço, cortando se necessário */
+    object-fit: cover; 
+    
+    /* 3. Remove qualquer espaço que o navegador possa adicionar */
+    display: block; 
+}
+.card-3d div:nth-child(3) img {
+    /* 1. Preenche a largura e altura da DIV pai */
+    width: 100%;
+    height: 100%;
+    
+    /* 2. Garante que a imagem cubra todo o espaço, cortando se necessário */
+    object-fit: cover; 
+    
+    /* 3. Remove qualquer espaço que o navegador possa adicionar */
+    display: block; 
+}
+.card-3d div:nth-child(4) img {
+    /* 1. Preenche a largura e altura da DIV pai */
+    width: 100%;
+    height: 100%;
+    
+    /* 2. Garante que a imagem cubra todo o espaço, cortando se necessário */
+    object-fit: cover; 
+    
+    /* 3. Remove qualquer espaço que o navegador possa adicionar */
+    display: block; 
+}
+
+
